@@ -1,0 +1,9 @@
+define_submodule(
+COMPONENTS 
+    connection_state
+    connection_tracker
+    domain_matcher
+    flow_key
+DEPS 
+    netfilter_protocol
+)
