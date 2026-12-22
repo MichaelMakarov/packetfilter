@@ -28,6 +28,4 @@ struct PacketContext {
     std::optional<filter::ConnectionState> conn_state;
 };
 
-using PacketBatch = std::vector<memory::MemoryBlock>;
-
 } // namespace netfilter::strategy

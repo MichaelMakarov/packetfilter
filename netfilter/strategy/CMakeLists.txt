@@ -1,6 +1,12 @@
 define_submodule(
 COMPONENTS 
+    fake_packet_strategy
+    fragment_strategy
+    http_mutate_strategy
     packet_context
+    sender_interface
+    strategy_interface
 DEPS 
     netfilter_filter
+    netfilter_memory
 )

@@ -2,24 +2,22 @@
 
 #include "memory_block.hpp"
 
-#include <forward_list>
 #include <memory>
 
 namespace netfilter::memory {
 
-class MemoryAllocator : public std::enable_shared_from_this<MemoryAllocator> {
-    struct Block {
-        Block *next_ptr;
-    };
-
-    using List = std::forward_list<std::unique_ptr<uint8_t[]>>;
-
-    List   chains_;
-    size_t block_size_;
-    Block *block_ptr_ = nullptr;
-
+class MemoryAllocator {
+    std::shared_ptr<class MemoryAllocatorImpl> allocator_impl_;
+    
   public:
     MemoryAllocator(size_t block_size);
+
+    MemoryAllocator(MemoryAllocator const &);
+    MemoryAllocator(MemoryAllocator &&) noexcept;
+    ~MemoryAllocator();
+
+    MemoryAllocator &operator=(MemoryAllocator const &);
+    MemoryAllocator &operator=(MemoryAllocator &&) noexcept;
 
     MemoryBlock allocate();
 };
