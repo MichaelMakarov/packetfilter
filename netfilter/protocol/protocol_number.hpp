@@ -5,6 +5,7 @@
 namespace netfilter::protocol {
 
 enum class ProtocolNumber : uint8_t {
+    unknown   = 0,
     ICMP      = 1,
     TCP       = 6,
     UDP       = 17,

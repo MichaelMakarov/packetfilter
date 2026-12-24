@@ -23,7 +23,7 @@ class FakePacketStrategy final : public StrategyInterface {
     FakePacketStrategy(memory::MemoryAllocator &allocator,
                        SenderInterface         &sender,
                        size_t                   fake_count,
-                       uint8_t                  default_ttl = k_default_fallback_ttl) noexcept;
+                       uint8_t                  default_ttl = k_default_fallback_ttl);
 
     void apply(PacketContext &ctx) const override;
 };

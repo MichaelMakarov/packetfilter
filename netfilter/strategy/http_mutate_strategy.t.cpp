@@ -12,7 +12,6 @@
 #include <array>
 #include <cstdint>
 #include <cstring>
-#include <memory>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -59,8 +58,7 @@ PacketContext make_ipv4_http_context(memory::MemoryAllocator &allocator, std::st
     auto req = protocol::HTTPHelper::parse_request({payload, http_payload.size()});
 
     auto ctx   = PacketContext();
-    ctx.viewer = protocol::PacketViewer{
-        .eth_hdr_p = block.head(),
+    ctx.viewer = filter::PacketViewer{
         .ip_hdr_p  = ip_hdr,
         .l4_hdr_p  = tcp_hdr,
         .l5_hdr_p  = payload,
@@ -103,7 +101,7 @@ TEST_CASE("netfilter::strategy::HttpMutateStrategy mutates Host header and updat
         strategy.apply(ctx);
 
         CHECK(ctx.block.size() == orig_size - 1);
-        CHECK(static_cast<size_t>(ctx.viewer.end_p - ctx.viewer.eth_hdr_p) == orig_size - 1);
+        CHECK(ctx.viewer.size() == orig_size - 1);
 
         auto payload =
             std::string(reinterpret_cast<char const *>(ctx.viewer.l5_hdr_p), static_cast<size_t>(ctx.viewer.end_p - ctx.viewer.l5_hdr_p));

@@ -72,8 +72,7 @@ make_ipv4_tls_context(memory::MemoryAllocator &allocator, std::string_view domai
     protocol::TCPHelper::update_checksum_ipv4(tcp_hdr, tcp_len, src_ip, dst_ip);
 
     auto ctx   = PacketContext();
-    ctx.viewer = protocol::PacketViewer{
-        .eth_hdr_p = block.head(),
+    ctx.viewer = filter::PacketViewer{
         .ip_hdr_p  = ip_hdr,
         .l4_hdr_p  = tcp_hdr,
         .l5_hdr_p  = payload,
@@ -129,8 +128,7 @@ PacketContext make_ipv6_http_context(memory::MemoryAllocator &allocator, std::st
     protocol::TCPHelper::update_checksum_ipv6(tcp_hdr, tcp_len, src_ip, dst_ip);
 
     auto ctx   = PacketContext();
-    ctx.viewer = protocol::PacketViewer{
-        .eth_hdr_p = block.head(),
+    ctx.viewer = filter::PacketViewer{
         .ip_hdr_p  = ip_hdr,
         .l4_hdr_p  = tcp_hdr,
         .l5_hdr_p  = payload,

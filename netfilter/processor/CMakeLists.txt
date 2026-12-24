@@ -1,0 +1,10 @@
+define_submodule(
+COMPONENTS 
+    packet_processor
+    processor_config
+DEPS 
+    netfilter_filter
+    netfilter_memory
+    netfilter_protocol
+    netfilter_strategy
+)

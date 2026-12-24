@@ -16,7 +16,7 @@ class FragmentStrategy final : public StrategyInterface {
     size_t                   fragments_count_;
 
   public:
-    FragmentStrategy(memory::MemoryAllocator &allocator, SenderInterface &sender, size_t fragments_count) noexcept;
+    FragmentStrategy(memory::MemoryAllocator &allocator, SenderInterface &sender, size_t fragments_count);
 
     void apply(PacketContext &ctx) const override;
 };

@@ -9,4 +9,5 @@ COMPONENTS
 DEPS 
     netfilter_filter
     netfilter_memory
+    netfilter_protocol
 )

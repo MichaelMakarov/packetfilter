@@ -10,25 +10,20 @@
 
 namespace netfilter::strategy {
 
-FakePacketStrategy::FakePacketStrategy(memory::MemoryAllocator &allocator,
-                                       SenderInterface         &sender,
-                                       size_t                   fake_count,
-                                       uint8_t                  default_ttl) noexcept
-    : allocator_{allocator}
-    , sender_{sender}
-    , fake_count_{fake_count}
-    , default_ttl_{default_ttl} {
+FakePacketStrategy::FakePacketStrategy(memory::MemoryAllocator &allocator, SenderInterface &sender, size_t fake_count, uint8_t default_ttl)
+    : allocator_(allocator)
+    , sender_(sender)
+    , fake_count_(fake_count)
+    , default_ttl_(default_ttl) {
 }
-
 void FakePacketStrategy::apply(PacketContext &ctx) const {
     if (fake_count_ == 0 || ctx.app_protocol == ApplicationProtocol::unknown) {
         return;
     }
 
-    size_t total_size = static_cast<size_t>(ctx.viewer.end_p - ctx.viewer.eth_hdr_p);
-    size_t ip_offset  = static_cast<size_t>(ctx.viewer.ip_hdr_p - ctx.viewer.eth_hdr_p);
-    size_t l4_offset  = static_cast<size_t>(ctx.viewer.l4_hdr_p - ctx.viewer.eth_hdr_p);
-    size_t l5_offset  = static_cast<size_t>(ctx.viewer.l5_hdr_p - ctx.viewer.eth_hdr_p);
+    size_t total_size = ctx.viewer.size();
+    size_t l4_offset  = ctx.viewer.l4_offset();
+    size_t l5_offset  = ctx.viewer.l5_offset();
 
     uint8_t fake_ttl = default_ttl_;
     if (ctx.conn_state.has_value() && ctx.conn_state->estimated_hop > 0) {
@@ -41,13 +36,12 @@ void FakePacketStrategy::apply(PacketContext &ctx) const {
             continue;
         }
         fake_block.resize(total_size);
-        std::memcpy(fake_block.head(), ctx.viewer.eth_hdr_p, total_size);
+        std::memcpy(fake_block.head(), ctx.viewer.ip_hdr_p, total_size);
 
-        uint8_t *fake_ip  = fake_block.head() + ip_offset;
+        uint8_t *fake_ip  = fake_block.head();
         uint8_t *fake_tcp = fake_block.head() + l4_offset;
         uint8_t *fake_l5  = fake_block.head() + l5_offset;
 
-        // Overwrite SNI / Host bytes with dummy domain characters
         if (ctx.target_length > 0 && l5_offset + ctx.target_offset + ctx.target_length <= total_size) {
             std::memset(fake_l5 + ctx.target_offset, 'a', ctx.target_length);
         }
@@ -70,7 +64,6 @@ void FakePacketStrategy::apply(PacketContext &ctx) const {
             protocol::TCPHelper::update_checksum_ipv4(fake_tcp, tcp_total_len, src_addr, dst_addr);
         }
 
-        // Intentionally corrupt TCP checksum so destination server drops the decoy
         uint16_t valid_csum = protocol::TCPHelper::get_checksum(fake_tcp);
         protocol::TCPHelper::set_checksum(fake_tcp, static_cast<uint16_t>(valid_csum ^ 0xFFFF));
 

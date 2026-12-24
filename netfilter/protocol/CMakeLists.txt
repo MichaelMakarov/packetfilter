@@ -5,7 +5,6 @@ COMPONENTS
     http_helper
     ipv4_helper
     ipv6_helper
-    packet_viewer
     protocol_number
     serializer
     tcp_helper

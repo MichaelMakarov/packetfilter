@@ -2,8 +2,11 @@ define_submodule(
 COMPONENTS 
     connection_state
     connection_tracker
+    dissected_packet
     domain_matcher
     flow_key
+    packet_dissector
+    packet_viewer
 DEPS 
     netfilter_protocol
 )

@@ -3,6 +3,7 @@ SUBMODULES
     driver
     filter
     memory 
+    processor
     protocol
     strategy
 )
