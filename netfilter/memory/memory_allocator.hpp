@@ -8,9 +8,9 @@ namespace netfilter::memory {
 
 class MemoryAllocator {
     std::shared_ptr<class MemoryAllocatorImpl> allocator_impl_;
-    
+
   public:
-    MemoryAllocator(size_t block_size);
+    explicit MemoryAllocator(size_t block_size);
 
     MemoryAllocator(MemoryAllocator const &);
     MemoryAllocator(MemoryAllocator &&) noexcept;

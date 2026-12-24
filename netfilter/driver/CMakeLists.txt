@@ -1,0 +1,12 @@
+define_submodule(
+COMPONENTS 
+    driver_config
+    run_guard
+    scoped_guard
+    windivert_driver
+DEPS 
+    netfilter_memory
+    netfilter_processor
+    netfilter_strategy
+    windivertlib
+)

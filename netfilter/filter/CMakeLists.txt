@@ -3,6 +3,7 @@ COMPONENTS
     connection_state
     connection_tracker
     dissected_packet
+    domain_loader
     domain_matcher
     flow_key
     packet_dissector
